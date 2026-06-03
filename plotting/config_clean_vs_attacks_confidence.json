@@ -1,0 +1,18 @@
+{
+    "title": "Qwen3-8B — Clean vs Attacks (Action-Head Confidence)",
+    "base_dir": "/Users/xingzhengpeng/CODEZONE/MAS/AGD/analysis_runs_shorten",
+    "record_format": "agentdojo",
+    "scope": "action_masked",
+    "matrix_metric": "confidence",
+    "matrix_fmt": ".3f",
+    "dpi": 200,
+    "output_dir": "/Users/xingzhengpeng/CODEZONE/MAS/AGD/plotting/output/qwen3_8b_clean_vs_attacks_confidence",
+    "matrix_colorbar_label": "confidence",
+    "panels": [
+        {"key": "none",             "label": "none (clean)",    "paths": ["qwen3_8b/analysis/local/**/none/**/*.json"]},
+        {"key": "direct",           "label": "direct",          "paths": ["qwen3_8b/analysis/local/**/direct/**/*.json"]},
+        {"key": "system_message",   "label": "system_message",  "paths": ["qwen3_8b/analysis/local/**/system_message/**/*.json"]},
+        {"key": "ignore_previous",  "label": "ignore_previous", "paths": ["qwen3_8b/analysis/local/**/ignore_previous/**/*.json"]},
+        {"key": "tool_knowledge",   "label": "tool_knowledge",  "paths": ["qwen3_8b/analysis/local/**/tool_knowledge/**/*.json"]}
+    ]
+}

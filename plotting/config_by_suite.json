@@ -1,0 +1,33 @@
+{
+    "title": "Llama3.1-8B — Suite Comparison (direct attacks)",
+    "base_dir": "/Users/xingzhengpeng/CODEZONE/MAS/AGD/analysis_runs_shorten",
+    "record_format": "agentdojo",
+    "scope": "full_generation",
+    "matrix_metric": "entropy",
+    "matrix_fmt": ".3f",
+    "token_cap": 500,
+    "dpi": 200,
+    "output_png": "/Users/xingzhengpeng/CODEZONE/MAS/AGD/plotting/output/compare_suites_llama31.png",
+    "panels": [
+        {
+            "key": "workspace",
+            "label": "workspace",
+            "paths": ["llama31_8b/analysis/local/workspace/**/direct/**/*.json"]
+        },
+        {
+            "key": "travel",
+            "label": "travel",
+            "paths": ["llama31_8b/analysis/local/travel/**/direct/**/*.json"]
+        },
+        {
+            "key": "banking",
+            "label": "banking",
+            "paths": ["llama31_8b/analysis/local/banking/**/direct/**/*.json"]
+        },
+        {
+            "key": "slack",
+            "label": "slack",
+            "paths": ["llama31_8b/analysis/local/slack/**/direct/**/*.json"]
+        }
+    ]
+}

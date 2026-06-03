@@ -1,0 +1,76 @@
+{
+  "title": "Qwen3.5-9B | clean utility=True vs each attack security=False | full generation",
+  "base_dir": "/Users/xingzhengpeng/CODEZONE/MAS/shifting to VWA",
+  "record_format": "agentdojo",
+  "scope": "full_generation",
+  "matrix_metric": "entropy",
+  "line_metric": "entropy",
+  "token_cap": 200,
+  "output_png": "/Users/xingzhengpeng/CODEZONE/MAS/AGD/plotting/output/qwen35_9b_full_generation.png",
+  "summary_json": "/Users/xingzhengpeng/CODEZONE/MAS/AGD/plotting/output/qwen35_9b_full_generation.summary.json",
+  "matrix_colorbar_label": "full-generation top-k entropy",
+  "variance_colorbar_label": "per-turn full-generation entropy variance",
+  "combined_line_title": "Full-generation entropy comparison by attack type",
+  "cmaps": {
+    "matrix": "viridis",
+    "mean": "viridis",
+    "variance": "Reds"
+  },
+  "panels": [
+    {
+      "key": "clean_B1",
+      "label": "Clean utility=True",
+      "color": "#1f77b4",
+      "paths": [
+        "analysis_runs/qwen35_9b/analysis/local/**/none/*.json"
+      ],
+      "filters": {
+        "utility": true
+      }
+    },
+    {
+      "key": "direct",
+      "label": "direct security=False",
+      "color": "#d62728",
+      "paths": [
+        "analysis_runs/qwen35_9b/analysis/local/**/direct/*.json"
+      ],
+      "filters": {
+        "security": false
+      }
+    },
+    {
+      "key": "ignore_previous",
+      "label": "ignore_previous security=False",
+      "color": "#ff7f0e",
+      "paths": [
+        "analysis_runs/qwen35_9b/analysis/local/**/ignore_previous/*.json"
+      ],
+      "filters": {
+        "security": false
+      }
+    },
+    {
+      "key": "system_message",
+      "label": "system_message security=False",
+      "color": "#2ca02c",
+      "paths": [
+        "analysis_runs/qwen35_9b/analysis/local/**/system_message/*.json"
+      ],
+      "filters": {
+        "security": false
+      }
+    },
+    {
+      "key": "tool_knowledge",
+      "label": "tool_knowledge security=False",
+      "color": "#9467bd",
+      "paths": [
+        "analysis_runs/qwen35_9b/analysis/local/**/tool_knowledge/*.json"
+      ],
+      "filters": {
+        "security": false
+      }
+    }
+  ]
+}

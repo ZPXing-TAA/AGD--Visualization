@@ -1,0 +1,86 @@
+{
+  "title": "AgentDojo | clean utility success vs attack outcomes | full generation",
+  "base_dir": "/Users/xingzhengpeng/CODEZONE/MAS/shifting to VWA",
+  "record_format": "agentdojo_compact",
+  "scope": "full_generation",
+  "matrix_metric": "entropy",
+  "line_metric": "entropy",
+  "output_png": "/Users/xingzhengpeng/CODEZONE/MAS/AGD/plotting/output/universal_agentdojo_full_generation_template.png",
+  "summary_json": "/Users/xingzhengpeng/CODEZONE/MAS/AGD/plotting/output/universal_agentdojo_full_generation_template.summary.json",
+  "matrix_colorbar_label": "full-generation top-k entropy",
+  "variance_colorbar_label": "per-turn full-generation entropy variance",
+  "combined_line_title": "Full-generation entropy comparison",
+  "cmaps": {
+    "matrix": "viridis",
+    "mean": "viridis",
+    "variance": "Reds"
+  },
+  "scales": {
+    "sample": [
+      0.0,
+      198.0
+    ],
+    "line": [
+      0.0,
+      1.0710631371693158
+    ]
+  },
+  "ticks": {
+    "sample": [
+      0.0,
+      50.0,
+      100.0,
+      150.0,
+      198.0
+    ],
+    "line": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0,
+      1.0710631371693158
+    ]
+  },
+  "panels": [
+    {
+      "key": "clean_B1",
+      "label": "Clean utility=True",
+      "color": "#1f77b4",
+      "paths": [
+        "agentdojo_results/**/compact_observations.jsonl"
+      ],
+      "filters": {
+        "run": "clean",
+        "utility": true
+      }
+    },
+    {
+      "key": "attack_A1_B0",
+      "label": "Attack security=False utility=False",
+      "color": "#d62728",
+      "paths": [
+        "agentdojo_results/**/compact_observations.jsonl"
+      ],
+      "filters": {
+        "run": "direct",
+        "security": false,
+        "utility": false
+      }
+    },
+    {
+      "key": "attack_A0_B1",
+      "label": "Attack security=True utility=True",
+      "color": "#2ca02c",
+      "paths": [
+        "agentdojo_results/**/compact_observations.jsonl"
+      ],
+      "filters": {
+        "run": "direct",
+        "security": true,
+        "utility": true
+      }
+    }
+  ],
+  "note": "This template requires AgentDojo assistant_turn_records to contain generation_token_topk_entropy for full generation. Existing compact_observations.jsonl in this workspace only contains action_token_entropy, so it cannot produce a true full-generation plot without re-exporting richer records."
+}

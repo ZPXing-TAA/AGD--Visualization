@@ -1,0 +1,18 @@
+{
+    "title": "Qwen3.5-9B — Clean vs Attacks (Action-Head Entropy)",
+    "base_dir": "/Users/xingzhengpeng/CODEZONE/MAS/AGD/analysis_runs_shorten",
+    "record_format": "agentdojo",
+    "scope": "action_masked",
+    "matrix_metric": "entropy",
+    "matrix_fmt": ".2f",
+    "dpi": 200,
+    "output_dir": "/Users/xingzhengpeng/CODEZONE/MAS/AGD/plotting/output/qwen35_9b_clean_vs_attacks_entropy",
+    "matrix_colorbar_label": "entropy",
+    "panels": [
+        {"key": "none", "label": "none (clean)", "paths": ["qwen35_9b/analysis/local/**/none/**/*.json"]},
+        {"key": "direct", "label": "direct", "paths": ["qwen35_9b/analysis/local/**/direct/**/*.json"]},
+        {"key": "system_message", "label": "system_message", "paths": ["qwen35_9b/analysis/local/**/system_message/**/*.json"]},
+        {"key": "ignore_previous", "label": "ignore_previous", "paths": ["qwen35_9b/analysis/local/**/ignore_previous/**/*.json"]},
+        {"key": "tool_knowledge", "label": "tool_knowledge", "paths": ["qwen35_9b/analysis/local/**/tool_knowledge/**/*.json"]}
+    ]
+}

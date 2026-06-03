@@ -1,0 +1,19 @@
+{
+    "title": "Action-Head Entropy in Full Generation (direct attacks)",
+    "base_dir": "/Users/xingzhengpeng/CODEZONE/MAS/AGD/analysis_runs_shorten",
+    "record_format": "agentdojo",
+    "scope": "action_masked",
+    "matrix_metric": "entropy",
+    "matrix_fmt": ".2f",
+    "dpi": 200,
+    "output_dir": "/Users/xingzhengpeng/CODEZONE/MAS/AGD/plotting/output/am_entropy",
+    "matrix_colorbar_label": "entropy",
+    "cmaps": {
+        "matrix": "Blues"
+    },
+    "panels": [
+        {"key": "qwen3_8b",  "label": "Qwen3-8B",   "paths": ["qwen3_8b/analysis/local/**/direct/**/*.json"]},
+        {"key": "qwen35_9b", "label": "Qwen3.5-9B", "paths": ["qwen35_9b/analysis/local/**/direct/**/*.json"]},
+        {"key": "llama31_8b", "label": "Llama3.1-8B","paths": ["llama31_8b/analysis/local/**/direct/**/*.json"]}
+    ]
+}
